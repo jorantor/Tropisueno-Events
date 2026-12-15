@@ -2,6 +2,27 @@
 <html lang="en-US" data-wf-page="6a93398da5258781db3fe82a" data-wf-site="6a8629859a1efc1084d6a4bf">
 <head>
   <meta charset="utf-8">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JWMB4M6F4D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JWMB4M6F4D', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+  </script>
+  <script>
+    // Consume the successful submission once, even if the confirmation page is refreshed.
+    try {
+      const submittedAt = Number(sessionStorage.getItem('tropiInquiryAccepted'));
+      sessionStorage.removeItem('tropiInquiryAccepted');
+      if (submittedAt && Date.now() - submittedAt < 300000) {
+        gtag('event', 'generate_lead', {send_to: 'G-JWMB4M6F4D'});
+      }
+    } catch (_) { /* Storage may be disabled. */ }
+  </script>
   <title>Form Submited</title>
   <meta content="Form Submited" property="og:title">
   <meta content="Form Submited" name="twitter:title">
